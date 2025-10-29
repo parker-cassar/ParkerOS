@@ -1,0 +1,118 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: #e5e7eb;
+  background: radial-gradient(1200px 600px at 20% 20%, #0b1220 0%, #0a0f1a 40%, #090e19 70%, #070b14 100%) fixed;
+  overflow: hidden;
+}
+
+.desktop {
+  position: fixed;
+  inset: 0 0 40px 0; /* leave space for taskbar */
+  padding: 24px;
+}
+
+.desktop-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 18px 12px;
+  max-width: 880px;
+}
+
+.icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); }
+.icon:active { transform: translateY(0); }
+.icon-emoji { font-size: 28px; line-height: 1; }
+.icon-label { font-size: 13px; margin-top: 8px; opacity: 0.92; }
+
+.window {
+  position: absolute;
+  min-width: 320px;
+  min-height: 200px;
+  background: #0f172a;
+  border: 1px solid rgba(148,163,184,0.25);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+.window.focused { border-color: rgba(99,102,241,0.55); box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px;
+  background: linear-gradient(180deg, rgba(15,23,42,0.95) 0%, rgba(15,23,42,0.75) 100%);
+  border-bottom: 1px solid rgba(148,163,184,0.2);
+  user-select: none;
+  cursor: move;
+}
+.titlebar .traffic { display: inline-flex; gap: 8px; }
+.traffic .btn {
+  width: 12px; height: 12px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+}
+.traffic .close { background: #ef4444; }
+.traffic .min { background: #f59e0b; }
+.traffic .max { background: #22c55e; }
+.titlebar .title { font-weight: 600; font-size: 13px; opacity: 0.92; }
+
+.content { position: absolute; inset: 40px 0 0 0; display: flex; }
+.content-inner { flex: 1; display: flex; }
+
+.taskbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 40px;
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  align-items: center;
+  padding: 0 10px;
+  background: rgba(2,6,23,0.7);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(148,163,184,0.2);
+}
+.taskbar-start { font-weight: 700; letter-spacing: 0.2px; }
+.taskbar-items { display: flex; gap: 8px; }
+.task-button {
+  height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25);
+  background: rgba(255,255,255,0.04); color: #e5e7eb; cursor: pointer;
+}
+.task-button.active { border-color: rgba(99,102,241,0.6); background: rgba(99,102,241,0.15); }
+.taskbar-clock { text-align: right; font-variant-numeric: tabular-nums; opacity: 0.85; }
+
+.toolbar { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid rgba(148,163,184,0.2); }
+.toolbar input[type="text"] { flex: 1; height: 32px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: rgba(2,6,23,0.6); color: #e5e7eb; padding: 0 10px; }
+.toolbar button { height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25); background: rgba(255,255,255,0.06); color: #e5e7eb; cursor: pointer; }
+
+.iframe-host { position: absolute; inset: 80px 0 0 0; }
+.iframe-host iframe { width: 100%; height: 100%; border: 0; background: #0b1220; }
+
+.centered { margin: auto; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
+
+/* Game canvases */
+canvas { display: block; background: #030712; image-rendering: pixelated; }
+
+/* Responsive: offer stacked icons on small screens */
+@media (max-width: 640px) {
+  .desktop { padding: 12px; }
+  .desktop-icons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+

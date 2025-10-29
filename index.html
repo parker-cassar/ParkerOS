@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParkerOS • Meta Desktop</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231e293b'/%3E%3Ctext x='50' y='60' font-size='50' text-anchor='middle' fill='white' font-family='Arial, sans-serif'%3EP%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./main.js"></script>
+  </head>
+  <body>
+    <noscript>This site requires JavaScript to run.</noscript>
+    <div id="desktop" class="desktop" aria-label="ParkerOS Desktop" tabindex="-1">
+      <div class="desktop-icons" role="list">
+        <button class="icon" data-app="browser" role="listitem" aria-label="Open Browser">
+          <span class="icon-emoji">🕸️</span>
+          <span class="icon-label">Browser</span>
+        </button>
+        <button class="icon" data-app="snake" role="listitem" aria-label="Open Snake">
+          <span class="icon-emoji">🐍</span>
+          <span class="icon-label">Snake</span>
+        </button>
+        <button class="icon" data-app="pong" role="listitem" aria-label="Open Pong">
+          <span class="icon-emoji">🏓</span>
+          <span class="icon-label">Pong</span>
+        </button>
+        <button class="icon" data-app="resume" role="listitem" aria-label="Open Resume">
+          <span class="icon-emoji">📄</span>
+          <span class="icon-label">Resume</span>
+        </button>
+        <button class="icon" data-app="experiences" role="listitem" aria-label="Open Experiences">
+          <span class="icon-emoji">💼</span>
+          <span class="icon-label">Experiences</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="taskbar" class="taskbar" aria-label="Taskbar">
+      <div class="taskbar-start" title="ParkerOS">ParkerOS</div>
+      <div id="taskbar-items" class="taskbar-items" role="tablist" aria-label="Open Windows"></div>
+      <div class="taskbar-clock" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+  </html>
+
+
